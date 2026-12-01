@@ -33,10 +33,10 @@ p{margin:0 0 1.05em}
 /* header */
 .hd{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);backdrop-filter:saturate(1.4) blur(8px)}
 .hd .wrap{display:flex;align-items:center;gap:18px;height:var(--hh)}
-.wm{display:flex;flex-direction:column;text-decoration:none;line-height:1;color:var(--group2)}
-.wm b{font-size:1.45rem;font-weight:900;letter-spacing:.14em}
-.wm b span{color:var(--env)}
-.wm small{font-size:.6rem;letter-spacing:.16em;white-space:nowrap;text-transform:uppercase;color:var(--muted);margin-top:6px;font-weight:600}
+.wm{display:flex;align-items:center;text-decoration:none;flex:none;line-height:0}
+.wm img{height:58px;width:auto;display:block}
+@media(max-width:1060px){.wm img{height:42px}}
+@media(max-width:760px){:root{--hh:72px}.wm img{height:40px}}
 .nav{margin-left:auto;display:flex;align-items:center;gap:2px}
 .nav>a,.nav summary{display:block;white-space:nowrap;padding:10px 12px;text-decoration:none;font-weight:650;font-size:.97rem;border-radius:10px;cursor:pointer;list-style:none;color:var(--ink)}
 .nav summary::-webkit-details-marker{display:none}
@@ -59,6 +59,7 @@ p{margin:0 0 1.05em}
 @media(max-width:1240px){.hd .btn.top{display:none}}
 .burger{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:10px;width:46px;height:46px;font-size:1.3rem;cursor:pointer}
 @media(max-width:1060px){
+  :root{--hh:76px}
   .burger{display:block}.hd .btn.top{display:none}
   .nav{display:none;position:absolute;left:0;right:0;top:var(--hh);background:#fff;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:12px 24px 22px;margin:0;box-shadow:0 20px 40px rgba(0,0,0,.08)}
   .nav.open{display:flex}
@@ -226,7 +227,7 @@ form.f textarea{min-height:130px;resize:vertical}
 .ftr ul{list-style:none;margin:0;padding:0}.ftr li{margin:.5em 0}
 .fg{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.3fr;gap:36px}
 @media(max-width:900px){.fg{grid-template-columns:1fr 1fr}}@media(max-width:560px){.fg{grid-template-columns:1fr}}
-.ftr .wm{color:#fff;margin-bottom:16px}.ftr .wm small{color:#9fb8a8}
+.ftr .wm{margin-bottom:16px}.ftr .wm img{height:58px;width:auto}@media(max-width:560px){.ftr .wm img{height:48px}}
 .nl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .nl input[type=email]{flex:1;min-width:0;padding:12px 14px;border-radius:999px;border:0;font:inherit}
 .nl button{border:0;border-radius:999px;padding:0 20px;background:var(--lime);color:var(--group2);font-weight:800;cursor:pointer;font-family:inherit}
