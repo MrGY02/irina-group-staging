@@ -251,7 +251,12 @@ form.f textarea{min-height:130px;resize:vertical}
 .cbar a:not(.home){border-radius:999px;margin:8px 0;padding:8px 14px;border-bottom:0}
 .cbar a.on{background:#fff;color:var(--bc);opacity:1}
 .chero .bg:after{background:linear-gradient(95deg,var(--bc) 0%,color-mix(in srgb,var(--bc) 82%,transparent) 38%,color-mix(in srgb,var(--bc) 18%,transparent) 78%,transparent 100%)}
-@media(max-width:760px){.chero .bg:after{background:linear-gradient(180deg,color-mix(in srgb,var(--bc) 70%,transparent),var(--bc) 85%)}}
+@media(max-width:760px){
+  .chero .bg:after{background:linear-gradient(180deg,color-mix(in srgb,var(--bc) 18%,transparent) 0%,color-mix(in srgb,var(--group2) 32%,transparent) 40%,color-mix(in srgb,var(--group2) 78%,transparent) 100%)}
+  .chero .wrap{padding-bottom:140px}
+  .hero .cta{padding-right:72px}
+  .wafab{bottom:16px;right:14px}
+}
 @media(max-width:600px){.cbar a:not(.home){padding:7px 11px;font-size:.82rem}.cbar a.home span{display:none}}
 .cbar a em{font-style:normal}
 @media(max-width:600px){.cbar a em{display:none}.cbar .wrap{gap:2px;padding:0 12px}.cbar a.home{padding:10px 6px}}
