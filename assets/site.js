@@ -1,18 +1,45 @@
-
-(function(){
-var b=document.querySelector('.burger'),n=document.querySelector('.nav');
-if(b){b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)})}
-document.addEventListener('click',function(e){document.querySelectorAll('.dd[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})});
-document.querySelectorAll('form[data-send]').forEach(function(f){
- f.addEventListener('submit',function(e){
-  e.preventDefault();
-  var m=f.querySelector('.fmsg'),L=f.getAttribute('data-lang')||'fr';
-  var T={fr:{info:"Aperçu : l'envoi est désactivé sur ce site de prévisualisation. Il fonctionnera sur le site final.",ok:"Merci, votre message a bien été envoyé.",err:"L'envoi a échoué. Écrivez-nous à infos@irina-group.com ou par WhatsApp."},en:{info:"Preview: sending is turned off on this preview site. It will work on the final site.",ok:"Thank you, your message has been sent.",err:"Sending failed. Please email us at infos@irina-group.com or use WhatsApp."}}[L];
-  if(f.getAttribute('data-mode')==='preview'){m.className='fmsg info';m.textContent=T.info;return}
-  var btn=f.querySelector('button[type=submit]');btn&&(btn.disabled=true);
-  fetch(f.getAttribute('data-send'),{method:'POST',body:new FormData(f)}).then(function(r){return r.json()}).then(function(j){
-   if(j&&j.ok){m.className='fmsg ok';m.textContent=T.ok;f.reset()}else{m.className='fmsg err';m.textContent=(j&&j.error)||T.err}
-  }).catch(function(){m.className='fmsg err';m.textContent=T.err}).then(function(){btn&&(btn.disabled=false)});
- });
+(()=>{
+const d=document,root=d.documentElement,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=(s,c=d)=>c.querySelector(s),$$=(s,c=d)=>[...c.querySelectorAll(s)];
+// header shadow
+const hdr=$('#hdr');const onS=()=>hdr&&hdr.classList.toggle('scrolled',scrollY>8);addEventListener('scroll',onS,{passive:true});onS();
+// dropdowns
+const dds=$$('.dd');const closeAll=(x)=>dds.forEach(dd=>{if(dd!==x){dd.classList.remove('open');$('.ddb',dd).setAttribute('aria-expanded','false')}});
+dds.forEach(dd=>{const b=$('.ddb',dd);let t;
+ b.addEventListener('click',e=>{e.stopPropagation();const o=!dd.classList.contains('open');closeAll(dd);dd.classList.toggle('open',o);b.setAttribute('aria-expanded',o)});
+ if(matchMedia('(hover:hover)').matches){dd.addEventListener('mouseenter',()=>{clearTimeout(t);closeAll(dd);dd.classList.add('open');b.setAttribute('aria-expanded','true')});dd.addEventListener('mouseleave',()=>{t=setTimeout(()=>{dd.classList.remove('open');b.setAttribute('aria-expanded','false')},180)})}
 });
+d.addEventListener('click',()=>closeAll());d.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAll();const lb=$('#lb');if(lb&&lb.open)lb.close()}});
+// drawer
+const bg=$('.burger'),dr=$('#drawer');if(bg&&dr)bg.addEventListener('click',()=>{const o=bg.getAttribute('aria-expanded')!=='true';bg.setAttribute('aria-expanded',o);dr.hidden=!o;root.style.overflow=o?'hidden':''});
+// accordions
+$$('.ai button').forEach(b=>b.addEventListener('click',()=>{const it=b.closest('.ai');const o=!it.classList.contains('open');it.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}));
+// expandable cards
+$$('.xc-tog').forEach(b=>b.addEventListener('click',()=>{const c=b.closest('.xc');const o=!c.classList.contains('open');c.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}));
+// stats
+$$('.stat').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')));
+// flip
+$$('.flip-in').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')));
+// tabs
+$$('[data-tabs]').forEach(w=>{const tabs=$$('[role=tab]',w);const sel=(t,f)=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;d.getElementById(x.getAttribute('aria-controls')).hidden=!on});if(f)t.focus()};
+ tabs.forEach((t,i)=>{t.addEventListener('click',()=>sel(t));t.addEventListener('keydown',e=>{let j=null;if(e.key==='ArrowRight'||e.key==='ArrowDown')j=(i+1)%tabs.length;if(e.key==='ArrowLeft'||e.key==='ArrowUp')j=(i-1+tabs.length)%tabs.length;if(e.key==='Home')j=0;if(e.key==='End')j=tabs.length-1;if(j!==null){e.preventDefault();sel(tabs[j],true)}})})});
+// filter
+$$('[data-filter]').forEach(w=>{const chips=$$('.fchip',w),cards=$$('.xc',w),cnt=$('.f-count',w);const fr=root.lang==='fr';
+ chips.forEach(c=>c.addEventListener('click',()=>{const f=c.dataset.f;chips.forEach(x=>x.setAttribute('aria-pressed',x===c));let n=0;cards.forEach(k=>{const on=f==='*'||k.dataset.cat===f;k.classList.toggle('is-out',!on);k.classList.remove('is-in');if(on){n++;void k.offsetWidth;k.classList.add('is-in')}});if(cnt)cnt.textContent=n+(fr?' service'+(n>1?'s':'')+' affiché'+(n>1?'s':''):' service'+(n>1?'s':'')+' shown')}))});
+// timeline
+$$('[data-tl]').forEach(tl=>{const steps=$$('.tl-step',tl),bar=$('.tl-bar span',tl);steps.forEach((s,i)=>{$('button',s).addEventListener('click',()=>{steps.forEach((x,j)=>{x.classList.toggle('on',j===i);$('button',x).setAttribute('aria-expanded',j===i)});if(bar)bar.style.width=((i+1)/steps.length*100)+'%'})})});
+// counters
+const fmt=(n,src)=>{const s=String(Math.round(n));return src.includes(' ')?s.replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0'):src.includes(',')?s.replace(/\B(?=(\d{3})+(?!\d))/g,','):s};
+const count=el=>{const end=+el.dataset.count,src=el.textContent;if(RM||!end||end===2011){return}const t0=performance.now(),dur=1600;const step=t=>{const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=fmt(end*e,src);if(p<1)requestAnimationFrame(step);else el.textContent=src};el.textContent='0';requestAnimationFrame(step)};
+// reveal
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');$$('[data-count]',e.target).forEach(count);io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08}):null;
+$$('.rv,.cta').forEach(el=>io?io.observe(el):el.classList.add('in'));
+// parallax
+if(!RM&&innerWidth>900){const px=$$('[data-parallax]');let tk=false;const run=()=>{tk=false;const h=innerHeight;px.forEach(f=>{const r=f.getBoundingClientRect();if(r.bottom<0||r.top>h)return;const k=+f.dataset.parallax;const im=$('img',f);if(im)im.style.transform='translate3d(0,'+Math.max(-24,Math.min(24,(r.top+r.height/2-h/2)*-k)).toFixed(1)+'px,0)'})};addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(run)}},{passive:true});run()}
+// lightbox
+const lb=$('#lb');if(lb){const im=$('img',lb),cap=$('figcaption',lb);$$('.gi').forEach(g=>g.addEventListener('click',()=>{im.src=g.dataset.full;im.alt=g.dataset.cap;im.removeAttribute('width');im.removeAttribute('height');cap.textContent=g.dataset.cap;lb.showModal()}));$('.lb-x',lb).addEventListener('click',()=>lb.close());lb.addEventListener('click',e=>{if(e.target===lb)lb.close()})}
+// larger text
+const bt=$('.bigtext');if(bt){const set=on=>{root.classList.toggle('big',on);bt.setAttribute('aria-pressed',on);$('.bt-l',bt).textContent=on?bt.dataset.on:bt.dataset.off;try{localStorage.setItem('irina-big',on?'1':'0')}catch(e){}};set(root.classList.contains('big'));bt.addEventListener('click',()=>set(!root.classList.contains('big')))}
+// form: staging has no PHP, so compose an email instead
+const f=$('[data-form]');if(f&&'staging'==='staging'){f.addEventListener('submit',e=>{e.preventDefault();const v=n=>(f.elements[n]&&f.elements[n].value)||'';const m=f.querySelector('[name=method]:checked');const body=['Nom / Name: '+v('name'),'Tel: '+v('phone'),'Email: '+v('email'),'Entreprise: '+v('company'),'Contact: '+(m?m.value:''),'Moment: '+v('time'),'',v('note')].join('\n');location.href='mailto:infos@irina-group.com?subject='+encodeURIComponent('Message du site Irina Group')+'&body='+encodeURIComponent(body);$('.f-ok',f).hidden=false})}
 })();
