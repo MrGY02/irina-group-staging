@@ -70,4 +70,20 @@ const v=n=>(f.elements[n]&&f.elements[n].value)||'';const ok=$('.f-ok',f),er=$('
 f.addEventListener('submit',e=>{e.preventDefault();const m=f.querySelector('[name=method]:checked');
 if('staging'==='staging'){const s=sel?sel.options[sel.selectedIndex].text:'';const body=['Nom / Name: '+v('name'),'Tel: '+v('phone'),'Email: '+v('email'),'Demande / Inquiry: '+s,'Contact: '+(m?m.value:''),'Moment: '+v('time'),'',v('note')].join('\n');location.href='mailto:infos@irina-group.com?subject='+encodeURIComponent('Site Irina Group: '+s)+'&body='+encodeURIComponent(body);ok.hidden=false;return}
 const b=$('button[type=submit]',f);b.disabled=true;er.hidden=true;fetch(f.action,{method:'POST',body:new FormData(f)}).then(r=>r.json()).then(d=>{if(d.ok){ok.hidden=false;f.reset()}else{er.textContent=d.error||'';er.hidden=false}}).catch(()=>{er.textContent=document.documentElement.lang==='en'?'Sending failed. Please call or email infos@irina-group.com.':"L'envoi a échoué. Appelez-nous ou écrivez à infos@irina-group.com.";er.hidden=false}).finally(()=>{b.disabled=false})})}
+/* Mobile company switcher: bring the current page tab (and current company pill) fully into view on load */
+(function(){
+ const place=strip=>{const cur=strip.querySelector('[aria-current=page],[aria-current=true]');if(!cur)return;
+  if(strip.scrollWidth<=strip.clientWidth+1){strip.scrollLeft=0;return}
+  const sr=strip.getBoundingClientRect(),cr=cur.getBoundingClientRect(),cs=getComputedStyle(strip);
+  const mask=cs.maskImage||cs.webkitMaskImage||'none';
+  const fade=(mask&&mask!=='none')?strip.clientWidth*0.14:8;
+  const viewR=sr.right-fade, viewL=sr.left+4;
+  if(cr.right>viewR) strip.scrollLeft+=cr.right-viewR+2;
+  else if(cr.left<viewL) strip.scrollLeft-=viewL-cr.left+2;};
+ const all=()=>document.querySelectorAll('.switch .sw-cos,.switch .sw-subs').forEach(place);
+ all();
+ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(all);
+ window.addEventListener('load',all);
+ let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(all,150)});
+})();
 })();
