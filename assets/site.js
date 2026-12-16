@@ -57,6 +57,13 @@ setInterval(()=>{if(vis&&!paused&&mob.matches&&!rmq.matches&&!document.hidden)go
  map.forEach((l,id)=>{const h=document.getElementById(id);if(h)io.observe(h)})})();
 // larger text
 const bt=$('.bigtext');if(bt){const set=on=>{root.classList.toggle('big',on);bt.setAttribute('aria-pressed',on);$('.bt-l',bt).textContent=on?bt.dataset.on:bt.dataset.off;bt.setAttribute('aria-label',on?bt.dataset.on:bt.dataset.off);try{localStorage.setItem('irina-big',on?'1':'0')}catch(e){}};set(root.classList.contains('big'));bt.addEventListener('click',()=>set(!root.classList.contains('big')))}
+// mobile AA tab: hidden while the hero is in view, slides in after it, tucks to the edge while scrolling
+(()=>{const bt=$('.bigtext');if(!bt)return;const hero=$('.hero');const mq=matchMedia('(max-width:767px)');let timer=null,past=false;
+const setHero=inView=>{bt.classList.toggle('bt-hero',inView&&mq.matches);if(inView&&mq.matches)bt.setAttribute('tabindex','-1');else bt.removeAttribute('tabindex');bt.classList.remove('bt-pre')};
+if(hero&&'IntersectionObserver' in window){new IntersectionObserver(es=>{past=!es[0].isIntersecting;setHero(!past)},{threshold:0}).observe(hero)}else{setHero(false)}
+addEventListener('scroll',()=>{if(!mq.matches)return;bt.classList.add('bt-scroll');clearTimeout(timer);timer=setTimeout(()=>bt.classList.remove('bt-scroll'),600)},{passive:true});
+bt.addEventListener('focus',()=>bt.classList.remove('bt-scroll'));
+mq.addEventListener('change',()=>{if(hero)setHero(!past);if(!mq.matches){bt.classList.remove('bt-scroll','bt-hero');bt.removeAttribute('tabindex')}})})();
 // form: preselect inquiry from ?demande=, staging composes an email, production posts to send.php
 const f=$('[data-form]');if(f){const q=new URLSearchParams(location.search).get('demande');const sel=f.elements.inquiry;if(q&&sel&&[...sel.options].some(o=>o.value===q))sel.value=q;
 const v=n=>(f.elements[n]&&f.elements[n].value)||'';const ok=$('.f-ok',f),er=$('.f-err',f);
