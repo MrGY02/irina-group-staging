@@ -705,3 +705,7 @@ p{margin:0 0 1em}
  .bigtext,.bigtext.bt-pre,.bigtext.bt-hero{transition:none}
  .bigtext.bt-scroll:not(.bt-hero):not(.bt-pre){transform:translateX(0);opacity:1}
 }
+
+/* Tony Elumelu card: two award years */
+.sf-y2{font-size:4.6rem}
+@media (max-width:480px){.sf-y2{font-size:3.9rem}}
