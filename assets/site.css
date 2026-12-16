@@ -709,3 +709,7 @@ p{margin:0 0 1em}
 /* Tony Elumelu card: two award years */
 .sf-y2{font-size:4.6rem}
 @media (max-width:480px){.sf-y2{font-size:3.9rem}}
+
+/* home "The group" photo: wide source (20:9) shown in its full frame, both technicians and both tripods in view */
+.sp-media.sp-wide{aspect-ratio:20/9}
+.sp-media.sp-wide img,.sp-media.sp-wide:hover img{top:0;height:100%;object-fit:cover;object-position:50% 50%;transform:none}
