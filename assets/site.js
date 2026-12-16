@@ -24,8 +24,8 @@ $$('.flip-in').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-pr
 $$('[data-tabs]').forEach(w=>{const tabs=$$('[role=tab]',w);const sel=(t,f)=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;d.getElementById(x.getAttribute('aria-controls')).hidden=!on});if(f)t.focus()};
  tabs.forEach((t,i)=>{t.addEventListener('click',()=>sel(t));t.addEventListener('keydown',e=>{let j=null;if(e.key==='ArrowRight'||e.key==='ArrowDown')j=(i+1)%tabs.length;if(e.key==='ArrowLeft'||e.key==='ArrowUp')j=(i-1+tabs.length)%tabs.length;if(e.key==='Home')j=0;if(e.key==='End')j=tabs.length-1;if(j!==null){e.preventDefault();sel(tabs[j],true)}})})});
 // filter
-$$('[data-filter]').forEach(w=>{const chips=$$('.fchip',w),cards=$$('.xc',w),cnt=$('.f-count',w);const fr=root.lang==='fr';
- chips.forEach(c=>c.addEventListener('click',()=>{const f=c.dataset.f;chips.forEach(x=>x.setAttribute('aria-pressed',x===c));let n=0;cards.forEach(k=>{const on=f==='*'||k.dataset.cat===f;k.classList.toggle('is-out',!on);k.classList.remove('is-in');if(on){n++;void k.offsetWidth;k.classList.add('is-in')}});if(cnt)cnt.textContent=n+(fr?' service'+(n>1?'s':'')+' affiché'+(n>1?'s':''):' service'+(n>1?'s':'')+' shown')}))});
+$$('[data-filter]').forEach(w=>{const chips=$$('.fchip',w),cards=$$('.xc,.acard',w),cnt=$('.f-count',w);const fr=root.lang==='fr';
+ chips.forEach(c=>c.addEventListener('click',()=>{const f=c.dataset.f;chips.forEach(x=>x.setAttribute('aria-pressed',x===c));let n=0;cards.forEach(k=>{const on=f==='*'||k.dataset.cat===f;k.classList.toggle('is-out',!on);k.classList.remove('is-in');if(on){n++;void k.offsetWidth;k.classList.add('is-in')}});const nn=w.dataset.noun||'service';if(cnt)cnt.textContent=n+(fr?' '+nn+(n>1?'s':'')+' affiché'+(n>1?'s':''):' '+nn+(n>1?'s':'')+' shown')}))});
 // timeline
 $$('[data-tl]').forEach(tl=>{const steps=$$('.tl-step',tl),bar=$('.tl-bar span',tl);steps.forEach((s,i)=>{$('button',s).addEventListener('click',()=>{steps.forEach((x,j)=>{x.classList.toggle('on',j===i);$('button',x).setAttribute('aria-expanded',j===i)});if(bar)bar.style.width=((i+1)/steps.length*100)+'%'})})});
 // counters
@@ -38,8 +38,25 @@ $$('.rv,.cta').forEach(el=>io?io.observe(el):el.classList.add('in'));
 if(!RM&&innerWidth>900){const px=$$('[data-parallax]');let tk=false;const run=()=>{tk=false;const h=innerHeight;px.forEach(f=>{const r=f.getBoundingClientRect();if(r.bottom<0||r.top>h)return;const k=+f.dataset.parallax;const im=$('img',f);if(im)im.style.transform='translate3d(0,'+Math.max(-24,Math.min(24,(r.top+r.height/2-h/2)*-k)).toFixed(1)+'px,0)'})};addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(run)}},{passive:true});run()}
 // lightbox
 const lb=$('#lb');if(lb){const im=$('img',lb),cap=$('figcaption',lb);$$('.gi').forEach(g=>g.addEventListener('click',()=>{im.src=g.dataset.full;im.alt=g.dataset.cap;im.removeAttribute('width');im.removeAttribute('height');cap.textContent=g.dataset.cap;lb.showModal()}));$('.lb-x',lb).addEventListener('click',()=>lb.close());lb.addEventListener('click',e=>{if(e.target===lb)lb.close()})}
+// mobile gallery carousel
+const rmq=matchMedia('(prefers-reduced-motion: reduce)'),mob=matchMedia('(max-width:767px)');
+$$('[data-gm]').forEach(g=>{const main=$('.gm-main img',g),cap=$('.gm-cap',g),cnt=$('.gm-n',g),ts=$$('.gm-t',g),strip=$('.gm-thumbs',g),open=$('.gm-open',g);let i=0,paused=false,vis=false,rt=null;
+const go=(n,dir)=>{i=(n+ts.length)%ts.length;const t=ts[i];const swap=()=>{main.srcset=t.dataset.srcset;main.src=t.dataset.src;main.alt=t.dataset.cap;cap.textContent=t.dataset.cap;cnt.textContent=(i+1)+' / '+ts.length};
+if(rmq.matches){swap()}else{main.style.setProperty('--dx',(dir<0?-24:24)+'px');main.classList.add('sw');setTimeout(()=>{swap();const done=()=>{main.classList.remove('sw');main.removeEventListener('load',done)};if(main.complete)requestAnimationFrame(done);else main.addEventListener('load',done)},300)}
+ts.forEach((x,j)=>x.setAttribute('aria-current',j===i));strip.scrollTo({left:t.offsetLeft-strip.offsetLeft-(strip.clientWidth-t.offsetWidth)/2,behavior:rmq.matches?'auto':'smooth'})};
+ts.forEach((t,j)=>t.addEventListener('click',()=>{go(j,j<i?-1:1);hold()}));
+const hold=()=>{paused=true;clearTimeout(rt);rt=setTimeout(()=>{paused=false},6000)};
+g.addEventListener('pointerenter',()=>{paused=true});g.addEventListener('pointerleave',()=>{hold()});g.addEventListener('touchstart',()=>hold(),{passive:true});g.addEventListener('focusin',()=>{paused=true});g.addEventListener('focusout',()=>hold());
+let x0=null;main.parentElement.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});main.parentElement.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40){go(i+(dx<0?1:-1),dx<0?1:-1);hold()}});
+open.addEventListener('click',()=>{const lb=$('#lb');if(!lb)return;const t=ts[i],im=$('img',lb);im.src=t.dataset.full;im.alt=t.dataset.cap;im.removeAttribute('width');im.removeAttribute('height');$('figcaption',lb).textContent=t.dataset.cap;lb.showModal()});
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(g);else vis=true;
+setInterval(()=>{if(vis&&!paused&&mob.matches&&!rmq.matches&&!document.hidden)go(i+1,1)},4000)});
+// article toc highlight
+(()=>{const links=$$('.art-toc a[href^="#"]');if(!links.length||!('IntersectionObserver' in window))return;const map=new Map(links.map(l=>[l.getAttribute('href').slice(1),l]));
+ const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.remove('on'));const l=map.get(e.target.id);if(l)l.classList.add('on')}})},{rootMargin:'-20% 0px -70% 0px'});
+ map.forEach((l,id)=>{const h=document.getElementById(id);if(h)io.observe(h)})})();
 // larger text
-const bt=$('.bigtext');if(bt){const set=on=>{root.classList.toggle('big',on);bt.setAttribute('aria-pressed',on);$('.bt-l',bt).textContent=on?bt.dataset.on:bt.dataset.off;try{localStorage.setItem('irina-big',on?'1':'0')}catch(e){}};set(root.classList.contains('big'));bt.addEventListener('click',()=>set(!root.classList.contains('big')))}
+const bt=$('.bigtext');if(bt){const set=on=>{root.classList.toggle('big',on);bt.setAttribute('aria-pressed',on);$('.bt-l',bt).textContent=on?bt.dataset.on:bt.dataset.off;bt.setAttribute('aria-label',on?bt.dataset.on:bt.dataset.off);try{localStorage.setItem('irina-big',on?'1':'0')}catch(e){}};set(root.classList.contains('big'));bt.addEventListener('click',()=>set(!root.classList.contains('big')))}
 // form: preselect inquiry from ?demande=, staging composes an email, production posts to send.php
 const f=$('[data-form]');if(f){const q=new URLSearchParams(location.search).get('demande');const sel=f.elements.inquiry;if(q&&sel&&[...sel.options].some(o=>o.value===q))sel.value=q;
 const v=n=>(f.elements[n]&&f.elements[n].value)||'';const ok=$('.f-ok',f),er=$('.f-err',f);
