@@ -719,4 +719,4 @@ p{margin:0 0 1em}
 @media (prefers-reduced-motion:reduce){.sp-media.sp-focus-left img,.sp-media.sp-focus-left:hover img{transform:none}}
 .sp-media.sp-focus-left{transition:box-shadow .55s var(--ease)}
 @media (hover:hover){.sp-media.sp-focus-left:hover{box-shadow:0 4px 8px rgba(7,28,48,.06),0 44px 80px -28px rgba(7,28,48,.42)}}
-@media (max-width:900px){.sp-media.sp-focus-left img{top:0;height:100%;object-position:0% 50%}}
+@media (max-width:900px){.sp-media.sp-focus-left img{top:0;height:100%;object-position:18% 50%}}
