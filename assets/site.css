@@ -711,5 +711,12 @@ p{margin:0 0 1em}
 @media (max-width:480px){.sf-y2{font-size:3.9rem}}
 
 /* home "The group" photo: wide source (20:9) shown in its full frame, both technicians and both tripods in view */
-.sp-media.sp-wide{aspect-ratio:20/9}
-.sp-media.sp-wide img,.sp-media.sp-wide:hover img{top:0;height:100%;object-fit:cover;object-position:50% 50%;transform:none}
+/* home "The group" photo: original portrait box, framed on the left technician, his arm and his whole tripod */
+.sp-media.sp-focus-left img{top:-12px;height:calc(100% + 24px);object-position:33% 0%;transform-origin:0 0}
+[data-parallax] img{transform:translate3d(0,var(--py,0px),0)}
+.sp-media.sp-focus-left img{transform:translate3d(0,var(--py,0px),0)}
+@media (hover:hover){.sp-media.sp-focus-left:hover img{transform:translate3d(0,var(--py,0px),0) scale(1.035)}}
+@media (prefers-reduced-motion:reduce){.sp-media.sp-focus-left img,.sp-media.sp-focus-left:hover img{transform:none}}
+.sp-media.sp-focus-left{transition:box-shadow .55s var(--ease)}
+@media (hover:hover){.sp-media.sp-focus-left:hover{box-shadow:0 4px 8px rgba(7,28,48,.06),0 44px 80px -28px rgba(7,28,48,.42)}}
+@media (max-width:900px){.sp-media.sp-focus-left img{top:0;height:100%;object-position:0% 50%}}
