@@ -109,3 +109,14 @@ const b=$('button[type=submit]',f);b.disabled=true;er.hidden=true;fetch(f.action
  };
  sels.forEach(s=>s.addEventListener('change',apply));
 })();
+
+
+/* hide grouped subsections that have no visible card after filtering */
+(()=>{
+ const sync=()=>{document.querySelectorAll('[data-fgroup],[data-pf-group]').forEach(g=>{
+  const cards=[...g.querySelectorAll('.xc,.proj-card')];
+  g.hidden=cards.length>0&&cards.every(c=>c.hidden||c.style.display==='none'||getComputedStyle(c).display==='none');
+ });};
+ document.addEventListener('click',e=>{if(e.target.closest('.fchip'))setTimeout(sync,0);});
+ document.addEventListener('change',e=>{if(e.target.closest('[data-pf]'))setTimeout(sync,0);});
+})();
