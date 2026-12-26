@@ -1124,3 +1124,5 @@ main > section.split-sec, main > section.proj-sec, main > section.wf-sec,.stats-
 .tp-art,.sp-quote,.sup-feat{background:radial-gradient(500px 300px at 90% 0%,rgba(194,162,115,.10),transparent 60%),linear-gradient(150deg,#1D1B18,#161513)}
 
 .hero-bg .orb{background:none}
+
+.stk-num{color:rgba(250,248,244,.62);text-shadow:0 2px 24px rgba(23,22,20,.35)}
