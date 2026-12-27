@@ -1462,3 +1462,9 @@ main > section.sec.ctx-sec + section.sec.faq-sec{padding-top:28px}
  main > section.sec.faq-sec{padding-top:24px;padding-bottom:76px}
  main > section.sec.ctx-sec + section.sec.faq-sec{padding-top:20px}
 }
+
+/* mobile: keep hero buttons and the home company index clear of the fixed Call/WhatsApp bar */
+@media (max-width:767px){
+ main > section.hero:not(.hero-home-a){padding-top:36px}
+ .hero-home-a .hero-main{min-height:calc(100svh - 84px);padding-top:44px;padding-bottom:40px;justify-content:center}
+}
