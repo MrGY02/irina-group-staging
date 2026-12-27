@@ -120,3 +120,15 @@ const b=$('button[type=submit]',f);b.disabled=true;er.hidden=true;fetch(f.action
  document.addEventListener('click',e=>{if(e.target.closest('.fchip'))setTimeout(sync,0);});
  document.addEventListener('change',e=>{if(e.target.closest('[data-pf]'))setTimeout(sync,0);});
 })();
+
+
+// mobile Call/WhatsApp bar: hidden while the hero's own CTA buttons are visible, shown once they scroll out of view
+(()=>{const bar=document.querySelector('.mbar');if(!bar||!('IntersectionObserver' in window))return;
+const ctas=[...document.querySelectorAll('main .hero .hero-cta')];if(!ctas.length)return;
+const mq=matchMedia('(max-width:767px)');const seen=new Map();
+const apply=()=>{const hide=mq.matches&&[...seen.values()].some(Boolean);
+ bar.classList.toggle('mbar-away',hide);
+ if(hide){bar.setAttribute('aria-hidden','true');bar.setAttribute('inert','')}else{bar.removeAttribute('aria-hidden');bar.removeAttribute('inert')}};
+const io=new IntersectionObserver(es=>{es.forEach(e=>seen.set(e.target,e.isIntersecting));apply()},{threshold:0});
+ctas.forEach(c=>io.observe(c));
+mq.addEventListener('change',apply)})();

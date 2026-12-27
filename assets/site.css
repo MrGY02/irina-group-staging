@@ -1468,3 +1468,37 @@ main > section.sec.ctx-sec + section.sec.faq-sec{padding-top:28px}
  main > section.hero:not(.hero-home-a){padding-top:36px}
  .hero-home-a .hero-main{min-height:calc(100svh - 84px);padding-top:44px;padding-bottom:40px;justify-content:center}
 }
+
+/* mobile split cards: H3 stays within 3 lines at 360 to 390 (slightly wider card, 28px inner padding, fluid size) */
+@media (max-width:620px){
+ .stk-sec > .wrap{padding-left:10px;padding-right:10px}
+ .stk-copy{padding-left:28px;padding-right:28px}
+ .stk-copy h3{font-size:20px;line-height:1.14;text-wrap:balance;max-width:none}
+}
+@media (min-width:380px) and (max-width:620px){ .stk-copy h3{font-size:21px} }
+@media (min-width:388px) and (max-width:620px){ .stk-copy h3{font-size:22px} }
+@media (min-width:400px) and (max-width:620px){ .stk-copy h3{font-size:23px} }
+@media (min-width:420px) and (max-width:620px){ .stk-copy h3{font-size:24px} }
+
+/* mobile Call/WhatsApp bar slides away while the hero's own buttons are on screen (site.js adds .mbar-away) */
+@media (max-width:767px){
+ .mbar{transition:transform .35s ease,opacity .3s ease}
+ .mbar.mbar-away{transform:translateY(110%);opacity:0;pointer-events:none}
+}
+@media (max-width:767px) and (prefers-reduced-motion:reduce){ .mbar{transition:none} }
+
+/* short phones: smaller hero heading and tighter gaps so the hero buttons fit above the fold */
+@media (max-width:767px) and (max-height:760px){
+ .hero h1{font-size:clamp(1.9rem,1.2rem + 2.6vw,2.25rem)}
+ .hero h1.h1-long{font-size:clamp(1.75rem,1.1rem + 2.4vw,2.05rem)}
+ .hero{padding-top:24px;padding-bottom:32px}
+ .hero .lead{margin-top:14px}
+ .hero-cta{margin-top:20px;gap:10px}
+ main > section.hero:not(.hero-home-a){padding-top:22px}
+ .hero .bc{margin-bottom:12px}
+ .hero-home-a .hero-main{padding-top:24px;padding-bottom:24px}
+ .hero-home-a .eyebrow{margin-bottom:14px}
+ .hero-home-a h1{font-size:clamp(1.95rem,1.1rem + 3.4vw,2.3rem)}
+ .hero-home-a .lead{margin-top:14px}
+ .hero-home-a .hero-cta{margin-top:20px;gap:10px}
+}
