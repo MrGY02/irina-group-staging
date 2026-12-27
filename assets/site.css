@@ -1502,3 +1502,42 @@ main > section.sec.ctx-sec + section.sec.faq-sec{padding-top:28px}
  .hero-home-a .lead{margin-top:14px}
  .hero-home-a .hero-cta{margin-top:20px;gap:10px}
 }
+
+/* review 2 (Dec 27 2026): shorter Home, compact company cards */
+.qa-group{margin-top:14px!important;font-size:1.02rem!important;color:var(--lx-muted)!important}
+.qa-about{margin-top:14px}
+.cc-sec{background:var(--lx-linen)}
+.cc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.cc{--cc:var(--env);--cc-l:var(--env-l);position:relative;display:flex;flex-direction:column;min-height:300px;padding:34px 32px 30px;border-radius:22px;background:var(--lx-ivory);border:1px solid rgba(16,24,36,.08);color:var(--lx-ink);overflow:hidden;transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .35s}
+.cc-ene{--cc:var(--ene);--cc-l:var(--ene-l)}
+.cc-acc{--cc:var(--acc);--cc-l:var(--acc-l)}
+.cc:hover,.cc:focus-visible{transform:translateY(-6px);box-shadow:0 22px 44px -24px rgba(8,17,29,.35);border-color:rgba(200,162,83,.55)}
+.cc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.cc-ic{display:grid;place-items:center;width:54px;height:54px;border-radius:16px;background:var(--cc-l);color:var(--cc);transition:background .35s,color .35s}
+.cc-ic .ico{width:26px;height:26px}
+.cc:hover .cc-ic{background:var(--cc);color:#fff}
+.cc-n{font:500 1rem/1 var(--serif,var(--sans));letter-spacing:.12em;color:var(--lx-bronze)}
+.cc-name{font-family:var(--serif,inherit);font-size:1.7rem;line-height:1.15;font-weight:500;margin-bottom:10px}
+.cc-line{font-size:1.02rem;line-height:1.55;color:var(--lx-body);margin-bottom:26px}
+.cc-go{display:inline-flex;align-items:center;gap:10px;margin-top:auto;font-weight:600;color:var(--cc)}
+.cc-go .ico{transition:transform .4s var(--ease)}
+.cc:hover .cc-go .ico,.cc:focus-visible .cc-go .ico{transform:translateX(5px)}
+@media (max-width:900px){
+ .cc-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+ .cc{min-height:0;padding:26px 24px 24px}
+ .cc-top{margin-bottom:18px}
+ .cc-name{font-size:1.5rem}
+ .cc-line{margin-bottom:18px}
+}
+@media (prefers-reduced-motion:reduce){ .cc,.cc-go .ico{transition:none} .cc:hover{transform:none} }
+
+/* review 2: footer company pills stay on one line on mobile */
+@media (max-width:767px){
+ .ft-cos>a.chip{flex:0 0 100%;max-width:100%;white-space:nowrap;justify-content:flex-start;text-align:left;padding-left:20px}
+}
+
+/* review 2: larger gallery thumbnails on mobile */
+@media (max-width:767px){
+ .gm-thumbs{gap:12px}
+ .gm-t{flex:0 0 132px;height:100px;border-radius:16px}
+}
